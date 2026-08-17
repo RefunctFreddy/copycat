@@ -79,6 +79,13 @@ class Copycat(object):
         self.slipnet.reset()
         self.temperature.reset() # TODO: use entropy
         self.workspace.reset()
+        # lastUpdate must reset with everything else: coderack.codeletsRun
+        # restarts at 0 each trial, so a stale lastUpdate from the previous
+        # trial starves update_workspace() (slipnet spreading, codelet
+        # posting, temperature updates) until codeletsRun catches up to the
+        # previous trial's count — making every trial slower than the last
+        # and breaking independence between trials in multi-trial runs.
+        self.lastUpdate = float('-inf')
         while self.workspace.finalAnswer is None:
             self.mainLoop()
         answer = {
