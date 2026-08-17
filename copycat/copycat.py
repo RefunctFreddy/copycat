@@ -3,7 +3,10 @@ from .randomness import Randomness
 from .slipnet import Slipnet
 from .temperature import Temperature
 from .workspace import Workspace
-from .gui import GUI
+try:
+    from .gui import GUI
+except ImportError:  # headless: tkinter unavailable
+    GUI = None
 
 from pprint import pprint
 
